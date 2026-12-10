@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>Him · Clay</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f1e3d6"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet"><style>
-:root{--bg:#f1e3d6;--bg2:#e9d6c5;--txt:#2a1b14;--soft:#8a6f60;--line:#dcc6b4;--acc:#b5543a;--acct:#fff6ee;--r:18px;--hf:'Fraunces',Georgia,serif;--bf:'Instrument Sans',system-ui,sans-serif}
+:root{--bg:#f1e3d6;--bg2:#e9d6c5;--txt:#2a1b14;--soft:#8a6f60;--line:#dcc6b4;--acc:#b5543a;--acct:#fff6ee;--r:18px;--tile:#f8eee5;--hf:'Fraunces',Georgia,serif;--bf:'Instrument Sans',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--txt);font:400 16px/1.6 var(--bf);-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -36,9 +36,10 @@ section.tight{padding:60px 0}
 /* products */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:40px}
 .card{display:block}
-.card .ph{position:relative;aspect-ratio:4/5;background:var(--bg2);border-radius:var(--r);overflow:hidden}
-.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
-.card:hover .ph img{transform:scale(1.05)}
+.card .ph{position:relative;aspect-ratio:4/5;background:var(--tile);border-radius:var(--r);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);transition:background .5s ease}
+.card .ph img{width:100%;height:100%;object-fit:contain;padding:7%;transition:transform 1s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 14px 14px rgba(0,0,0,.14))}
+.card:hover .ph{background:var(--t)}
+.card:hover .ph img{transform:scale(1.04)}
 .card .add{position:absolute;left:14px;right:14px;bottom:14px;height:46px;border:0;border-radius:var(--r);background:var(--acc);color:var(--acct);font-weight:600;cursor:pointer;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
 .card:hover .add,.card .add:focus-visible{opacity:1;transform:none}
 .card .row{display:flex;justify-content:space-between;padding:14px 2px 0;font-weight:500}
@@ -63,14 +64,15 @@ form.f{display:grid;gap:14px;max-width:520px;margin-top:28px}
 /* bag */
 .bagbox{max-width:620px;margin-top:30px}
 .bagrow{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
-.bagrow img{width:64px;height:76px;object-fit:cover;border-radius:min(var(--r),12px)}
+.bagrow img{width:64px;height:76px;object-fit:contain;background:var(--tile);border-radius:min(var(--r),12px)}
 .bagrow div{flex:1}
 .bagrow small{color:var(--soft)}
 .tot{display:flex;justify-content:space-between;padding:20px 0;font-weight:700;font-size:1.1rem}
 /* product page */
 .pdp{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start;padding-top:40px}
-.pdp .big{aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--bg2)}
-.pdp .big img{width:100%;height:100%;object-fit:cover;animation:fadein .7s ease}
+.pdp .big{aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--tile);box-shadow:inset 0 0 0 1px var(--line);transition:background .5s}
+.pdp .big:hover{background:var(--t)}
+.pdp .big img{width:100%;height:100%;object-fit:contain;padding:7%;animation:fadein .7s ease;filter:drop-shadow(0 16px 16px rgba(0,0,0,.14))}
 .dots{display:flex;gap:12px;margin:18px 0}
 .dots button{width:34px;height:34px;border-radius:50%;border:2px solid transparent;outline:1px solid var(--line);outline-offset:2px;cursor:pointer;transition:transform .25s}
 .dots button.on{border-color:var(--bg);outline:2px solid var(--txt);transform:scale(1.08)}
@@ -103,9 +105,10 @@ footer .links{display:flex;gap:20px;flex-wrap:wrap}
 @keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
 /* split (Split) */
 .hero.split .w{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center;min-height:calc(100vh - 66px);padding:30px 0}
-.hero.split .img{height:min(78vh,680px);overflow:hidden;border-radius:var(--r)}
-.hero.split .img img{width:100%;height:100%;object-fit:cover;animation:kb 18s ease-in-out infinite alternate}
-@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12)}}
+.hero.split .img{height:min(78vh,680px);overflow:hidden;border-radius:var(--r);background:var(--tile);box-shadow:inset 0 0 0 1px var(--line);transition:background .6s}
+.hero.split .img:hover{background:var(--t)}
+.hero.split .img img{width:100%;height:100%;object-fit:contain;padding:6%;filter:drop-shadow(0 20px 18px rgba(0,0,0,.16));animation:kb 12s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
 /* card (Sage) */
 .hero.card{padding:26px 0 10px}
 .hero.card .box{position:relative;border-radius:34px;overflow:hidden;min-height:min(78vh,640px);display:flex;align-items:flex-end;background:#000}
@@ -124,18 +127,24 @@ footer .links{display:flex;gap:20px;flex-wrap:wrap}
 .hero.type{padding:36px 0 0;overflow:hidden}
 .hero.type .big{font-family:var(--hf);font-weight:800;font-size:clamp(7rem,28vw,24rem);line-height:.8;letter-spacing:-.06em;margin-left:-.04em}
 .hero.type .row2{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-top:24px}
-.hero.type .row2 img{height:min(52vh,460px);width:100%;object-fit:cover;filter:grayscale(1);transition:filter .8s}
-.hero.type .row2 img:hover{filter:none}
+.hero.type .row2 img{height:min(52vh,460px);width:100%;object-fit:contain;background:var(--tile);box-shadow:inset 0 0 0 1px var(--line);filter:grayscale(1);transition:filter .8s,background .6s;padding:24px}
+.hero.type .row2 img:hover{filter:none;background:var(--t)}
 .mq{overflow:hidden;white-space:nowrap;background:var(--txt);color:var(--bg);margin-top:46px;padding:14px 0;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
 .mq span{display:inline-block;padding-right:40px;animation:mq 22s linear infinite}
 @keyframes mq{to{transform:translateX(-100%)}}
 /* arch (Clay) */
 .hero.arch .w{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;min-height:calc(100vh - 66px);padding:30px 0}
 .hero.arch .archwrap{position:relative;justify-self:center;width:min(420px,80vw)}
-.hero.arch .archwrap img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 24px 24px}
+.hero.arch .archwrap img{width:100%;aspect-ratio:3/4;object-fit:contain;padding:12% 8% 6%;background:var(--tile);border-radius:999px 999px 24px 24px;filter:drop-shadow(0 18px 16px rgba(60,30,10,.2));transition:background .6s}
+.hero.arch .archwrap:hover img{background:var(--t)}
 .hero.arch .tag{position:absolute;right:-18px;top:34%;background:var(--acc);color:var(--acct);padding:12px 18px;border-radius:14px;font-weight:600;font-size:.9rem;rotate:6deg;animation:sway 4s ease-in-out infinite;transform-origin:50% 0}
 @keyframes sway{0%,100%{rotate:4deg}50%{rotate:-3deg}}
 .hero.arch h1 em{font-style:italic;color:var(--acc)}
+/* dark */
+.dk .card .ph img,.dk .hero.split .img img,.dk .pdp .big img{filter:drop-shadow(0 16px 18px rgba(0,0,0,.5))}
+.dk .btn:not(.ghost){color:var(--acct)}
+.dk .bagbtn{border-color:var(--line)}
+.dk .hero.card .box:after{background:linear-gradient(180deg,transparent 25%,rgba(0,0,0,.82))}
 /* phone */
 @media(max-width:820px){
  .nav .w{gap:12px}
@@ -154,19 +163,19 @@ footer .links{display:flex;gap:20px;flex-wrap:wrap}
  .hero.arch .tag{right:6px}
  footer .w{flex-direction:column;align-items:flex-start}
 }
-</style></head><body><header class="nav" id="top"><div class="w"><a href="index.html"><img class="logo" src="../../img/logo-him.png" alt="Him"></a><nav><a href="shop.html">Shop</a><a href="story.html">Story</a><a href="videos.html">Videos</a><a href="contact.html">Contact</a></nav><a class="bagbtn" href="bag.html">Bag <b data-count>0</b></a></div></header><section class="tight"><div class="w"><div class="crumbs"><a href="index.html">Home</a> / <a href="shop.html">Shop</a> / <span id="pcrumb">Hoodie</span></div><div class="pdp"><div class="big"><img id="pimg" alt="Him hoodie"></div><div><div class="lbl">Drop 01</div><h1 class="h2" id="pname">Onyx</h1><div class="price">$85</div><p class="lead">Heavy cotton, a roomy cut, a soft inside. Real photo, sample price.</p><div class="lbl" style="margin-top:22px">Colour</div><div class="dots" id="cd"></div><div class="lbl">Size</div><div class="sizes" id="sz"><button class="">S</button><button class="on">M</button><button class="">L</button><button class="">XL</button></div><button class="btn" id="addp" style="width:100%">Add to bag</button><div class="details"><p>Heavy 400gsm cotton fleece</p><p>Roomy fit, true to size</p><p>Free returns for 30 days</p></div></div></div></div></section><footer><div class="w"><img class="logo" style="height:24px" src="../../img/logo-him.png" alt="Him"><div class="links"><a href="shop.html">Shop</a><a href="story.html">Story</a><a href="videos.html">Videos</a><a href="contact.html">Contact</a><a href="bag.html">Bag</a></div><span>Mockup · sample prices</span></div></footer><script>
+</style></head><body class=""><header class="nav" id="top"><div class="w"><a href="index.html"><img class="logo" src="../../img/logo-him.png" alt="Him"></a><nav><a href="shop.html">Shop</a><a href="story.html">Story</a><a href="videos.html">Videos</a><a href="contact.html">Contact</a></nav><a class="bagbtn" href="bag.html">Bag <b data-count>0</b></a></div></header><section class="tight"><div class="w"><div class="crumbs"><a href="index.html">Home</a> / <a href="shop.html">Shop</a> / <span id="pcrumb">Hoodie</span></div><div class="pdp"><div class="big"><img id="pimg" alt="Him hoodie"></div><div><div class="lbl">Drop 01</div><h1 class="h2" id="pname">Onyx</h1><div class="price">$85</div><p class="lead">Heavy cotton, a roomy cut, a soft inside. Real photo, sample price.</p><div class="lbl" style="margin-top:22px">Colour</div><div class="dots" id="cd"></div><div class="lbl">Size</div><div class="sizes" id="sz"><button class="">S</button><button class="on">M</button><button class="">L</button><button class="">XL</button></div><button class="btn" id="addp" style="width:100%">Add to bag</button><div class="details"><p>Heavy 400gsm cotton fleece</p><p>Roomy fit, true to size</p><p>Free returns for 30 days</p></div></div></div></div></section><footer><div class="w"><img class="logo" style="height:24px" src="../../img/logo-him.png" alt="Him"><div class="links"><a href="shop.html">Shop</a><a href="story.html">Story</a><a href="videos.html">Videos</a><a href="contact.html">Contact</a><a href="bag.html">Bag</a></div><span>Mockup · sample prices</span></div></footer><script>
 const B='him5bag';
 const bag=()=>{try{return JSON.parse(localStorage.getItem(B)||'[]')}catch(e){return[]}};
 const save=a=>{try{localStorage.setItem(B,JSON.stringify(a))}catch(e){};count()};
 function count(){document.querySelectorAll('[data-count]').forEach(e=>e.textContent=bag().length)}
 function toast(m){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800)}
 function addBag(n,size){const a=bag();a.push({n:n,size:size||'M'});save(a);toast(n+' added to your bag');drawBag()}
-const PR=[["Onyx", "hoodie-black.jpg", "cut-hoodie-black.png", "#161412"], ["Ami", "hoodie-forest.jpg", "cut-hoodie-forest.png", "#2f4a3a"], ["Fog", "hoodie-espresso.jpg", "cut-hoodie-espresso.png", "#5a4234"]];
+const PR=[["Onyx", "hoodie-black.jpg", "cut-hoodie-black.png", "#161412", "#d3cfca", "#2a2a2c"], ["Ami", "hoodie-forest.jpg", "cut-hoodie-forest.png", "#2f4a3a", "#bfd2c3", "#1f3a2c"], ["Fog", "hoodie-espresso.jpg", "cut-hoodie-espresso.png", "#5a4234", "#dcc6b8", "#3a2a22"]];
 const IMG='../../img/';
 document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b){e.preventDefault();addBag(b.dataset.add)}});
 function drawBag(){const el=document.getElementById('bagbox');if(!el)return;const a=bag();
  if(!a.length){el.innerHTML='<p class="lead">Your bag is empty.</p>';return}
- el.innerHTML=a.map((x,i)=>{const p=PR.find(p=>p[0]===x.n)||PR[0];return '<div class="bagrow"><img src="'+IMG+p[1]+'" alt=""><div><b>'+x.n+' hoodie</b><br><small>Size '+x.size+'</small></div><span>$85</span><button class="btn ghost" style="height:38px;padding:0 14px" onclick="rm('+i+')">Remove</button></div>'}).join('')+'<div class="tot"><span>Total</span><span>$'+(a.length*85)+'</span></div><button class="btn" onclick="toast(\'This is a mockup, no payment yet\')">Checkout</button>'}
+ el.innerHTML=a.map((x,i)=>{const p=PR.find(p=>p[0]===x.n)||PR[0];return '<div class="bagrow"><img src="'+IMG+p[2]+'" alt=""><div><b>'+x.n+' hoodie</b><br><small>Size '+x.size+'</small></div><span>$85</span><button class="btn ghost" style="height:38px;padding:0 14px" onclick="rm('+i+')">Remove</button></div>'}).join('')+'<div class="tot"><span>Total</span><span>$'+(a.length*85)+'</span></div><button class="btn" onclick="toast(\'This is a mockup, no payment yet\')">Checkout</button>'}
 function rm(i){const a=bag();a.splice(i,1);save(a);drawBag()}
 count();drawBag();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
@@ -177,7 +186,7 @@ const pk=document.getElementById('pick');
 if(pk){const imgs=document.querySelectorAll('.hero .stage img');pk.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;imgs.forEach((m,k)=>m.classList.toggle('on',k===i));pk.querySelectorAll('button').forEach((x,k)=>x.classList.toggle('on',k===i))})}
 
 const q=new URLSearchParams(location.search);let ci=Math.min(2,Math.max(0,+(q.get('c')||0)));let sz='M';
-function draw(){const p=PR[ci];document.getElementById('pimg').src=IMG+p[1];document.getElementById('pname').textContent=p[0];document.title='Him · Clay · '+p[0];
+function draw(){const p=PR[ci];document.getElementById('pimg').src=IMG+p[2];document.querySelector('.pdp .big').style.setProperty('--t',document.body.classList.contains('dk')?p[5]:p[4]);document.getElementById('pname').textContent=p[0];document.title='Him · Clay · '+p[0];
  document.querySelectorAll('#cd button').forEach((b,k)=>b.classList.toggle('on',k===ci));}
 document.getElementById('cd').innerHTML=PR.map((p,i)=>'<button style="background:'+p[3]+'" aria-label="'+p[0]+'" onclick="ci='+i+';draw()"></button>').join('');
 document.getElementById('sz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sz=b.textContent;document.querySelectorAll('#sz button').forEach(x=>x.classList.toggle('on',x===b))});
